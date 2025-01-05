@@ -3,8 +3,8 @@ package interfaces
 
 import monix.reactive.Observable
 
-trait Thermostat {
+trait Thermostat extends TemperatureSensor {
   def targetTemperature: Observable[Double]
   def setTargetTemperature(temperature: Double): Unit
-  def currentTemperature: Observable[Double]
+  def temperature: Observable[Double]
 }

@@ -15,15 +15,7 @@ object Test {
   }
   
   def main(args: Array[String]): Unit = {
-
-    Controller.run()
-
-/*    onChange(heatingBedroom.battery, println)
-
-    onChange(heatingBedroom.targetTemperature, println)
-    onChange(heatingBedroom.currentTemperature, println)
-
-    Thread.sleep(1000)
-    heatingBedroom.setTargetTemperature(18)*/
+    onChange(temperatureHumidityBedroom.humidity,    h => println(s"Humidity:    $h"))
+    onChange(temperatureHumidityBedroom.temperature, h => println(s"Temperature: $h"))
   }
 }

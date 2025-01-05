@@ -1,7 +1,7 @@
 package de.unruh.homeautomation
 package devices
 
-import interfaces.{Action, Battery, Identify}
+import interfaces.{Action, Battery, Identify, LinkQuality}
 
 import monix.execution.Ack
 import upickle.default.ReadWriter
@@ -13,7 +13,8 @@ import scala.concurrent.Future
 
 /** https://www.zigbee2mqtt.io/devices/E2201.html */
 class RodretRemote(topic: String)(implicit mqtt: Mqtt)
-  extends Zigbee2Mqtt[RodretRemote.State](topic, "battery"), Identify, Battery, Action[RodretRemote.Action] {
+  extends Zigbee2Mqtt[RodretRemote.State](topic, "battery"),
+    Identify, Battery, Action[RodretRemote.Action], LinkQuality {
 
   override val action: Observable[RodretRemote.Action] = state.collect({ (state:RodretRemote.State) => state.action match
     case "" => None
@@ -26,15 +27,18 @@ class RodretRemote(topic: String)(implicit mqtt: Mqtt)
     case action => println(s"Unexpected action: ${action}"); None
   }.unlift)
 
-  override val battery: Observable[Double] =
+  override lazy val battery: Observable[Double] =
     state.map(_.battery / 100.0)
 
   override def identify(): Unit =
     setRaw("identify", "identify")
+    
+  override lazy val linkQuality: Observable[Int] =
+    state.map(_.linkquality)
 }
 
 object RodretRemote {
-  protected case class State(action: String, battery: Int) derives ReadWriter
+  protected case class State(action: String, battery: Int, linkquality: Int) derives ReadWriter
 
   enum Action {
     case On, Off, BrightnessMoveUp, BrightnessMoveDown, BrightnessStop
