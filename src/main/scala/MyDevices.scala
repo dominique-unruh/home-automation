@@ -1,6 +1,6 @@
 package de.unruh.homeautomation
 
-import devices.{ParasollDoorWindowSensor, RodretRemote, SleepAsAndroid, SonoffTemperatureHumidity, SonoffThermostat, TradfriBulb, TredansenBlind, TretaktPlug}
+import devices.{ParasollDoorWindowSensor, RodretRemote, SiterwellThermostat, SleepAsAndroid, SonoffTemperatureHumidity, SonoffThermostat, TradfriBulb, TredansenBlind, TretaktPlug}
 
 import de.unruh.homeautomation.interfaces.{Description, OpenClosed}
 
@@ -20,6 +20,6 @@ object MyDevices {
   lazy val blindsBedroom = TredansenBlind("zigbee2mqtt/blinds_bedroom", windowBedroom)
   lazy val windows: Seq[OpenClosed & Description] = Seq(windowBedroom)
   lazy val sleepAsAndroid: SleepAsAndroid.type = SleepAsAndroid
-  lazy val heatingBedroom = SonoffThermostat("zigbee2mqtt/heating_bedroom")
+  lazy val heatingBedroom = SiterwellThermostat("zigbee2mqtt/heating_bedroom")
   lazy val temperatureHumidityBedroom = SonoffTemperatureHumidity("zigbee2mqtt/temp_humidity_1")
 }

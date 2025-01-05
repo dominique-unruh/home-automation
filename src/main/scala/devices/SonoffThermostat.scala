@@ -21,9 +21,6 @@ import scala.concurrent.duration.Duration
 class SonoffThermostat(topic: String)(using mqtt: Mqtt)
   extends Zigbee2Mqtt[SonoffThermostat.State](topic, "state"),
     Battery, Thermostat {
-
-  Utils.onChange(state, println)
-
   override val battery: Observable[Double] =
     state.map(_.battery / 100.0)
 

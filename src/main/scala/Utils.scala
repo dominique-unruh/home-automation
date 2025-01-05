@@ -14,6 +14,7 @@ import java.awt.Color
 import java.io.{PrintWriter, StringWriter}
 import java.util.concurrent.{ConcurrentLinkedDeque, TimeoutException}
 import scala.jdk.CollectionConverters.given
+import scala.quoted.{Expr, Quotes, Type, quotes}
 import scala.util.Random
 
 object Utils {
@@ -36,6 +37,19 @@ object Utils {
       }
       Ack.Continue
     })
+
+  inline def logObservable[A](inline observable: Observable[A]): Unit =
+    ${ logObservableImpl('observable) }
+
+  private def logObservableImpl[A: Type](observable: Expr[Observable[A]])(using Quotes): Expr[Unit] = {
+    val observableName = observable.show
+    val pos = quotes.reflect.Position.ofMacroExpansion
+    val posString = pos.toString
+    '{
+      onChange(${observable},
+        value => println(s"${${Expr(observableName)}} = $value"))
+    }
+  }
 
   def randomColor: Color =
     Color.getHSBColor(Random.nextFloat, 1, 1)

@@ -1,9 +1,11 @@
 package de.unruh.homeautomation
 
 import MyDevices.{mqtt, *}
-import Utils.{onChange, peek}
+import Utils.{logObservable, onChange, peek}
 
 import de.unruh.homeautomation.controller.{Controller, ControllerBase}
+
+import scala.util.Random
 
 
 
@@ -15,7 +17,12 @@ object Test {
   }
   
   def main(args: Array[String]): Unit = {
-    onChange(temperatureHumidityBedroom.humidity,    h => println(s"Humidity:    $h"))
-    onChange(temperatureHumidityBedroom.temperature, h => println(s"Temperature: $h"))
+//    logObservable(temperatureHumidityBedroom.humidity)
+    logObservable(temperatureHumidityBedroom.temperature)
+    logObservable(heatingBedroom.temperature)
+    logObservable(heatingBedroom.targetTemperature)
+
+    Thread.sleep(5)
+    heatingBedroom.setTargetTemperature(Random.between(15, 24))
   }
 }
