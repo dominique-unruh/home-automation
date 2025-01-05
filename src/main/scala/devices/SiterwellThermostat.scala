@@ -1,7 +1,7 @@
 package de.unruh.homeautomation
 package devices
 
-import devices.TradfriBulb.*
+import devices.TradfriBulbColor.*
 import interfaces.{Battery, Brightness, ColorTemperature, Colored, Identify, OnOff, Thermostat}
 
 import monix.execution.Cancelable
@@ -20,7 +20,8 @@ import scala.concurrent.duration.Duration
 /** https://www.zigbee2mqtt.io/devices/GS361A-H04.html
  *
  * Note: Triggering the initial status report does not work.
- * So one may have to wait for a long time until the observables have content.
+ * So one may have to wait for a long time until the observables have content,
+ * unless one changes the target temperature.
  **/
 class SiterwellThermostat(topic: String)(using mqtt: Mqtt)
   extends Zigbee2Mqtt[SiterwellThermostat.State](topic, "state"),

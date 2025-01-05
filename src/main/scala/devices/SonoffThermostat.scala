@@ -1,7 +1,7 @@
 package de.unruh.homeautomation
 package devices
 
-import devices.TradfriBulb.*
+import devices.TradfriBulbColor.*
 import interfaces.{Battery, Brightness, ColorTemperature, Colored, Identify, OnOff, Thermostat}
 
 import monix.execution.Cancelable

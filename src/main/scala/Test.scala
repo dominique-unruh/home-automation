@@ -23,6 +23,6 @@ object Test {
     logObservable(heatingBedroom.targetTemperature)
 
     Thread.sleep(5)
-    heatingBedroom.setTargetTemperature(Random.between(15, 24))
+    heatingBedroom.setTargetTemperature(19)
   }
 }

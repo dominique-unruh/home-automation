@@ -1,9 +1,7 @@
 package de.unruh.homeautomation
 package devices
 
-import devices.TradfriBulb.State
-
-import de.unruh.homeautomation.interfaces.Description
+import interfaces.Description
 import monix.reactive.Observable
 import monix.reactive.subjects.BehaviorSubject
 import upickle.default.{Reader, read}
