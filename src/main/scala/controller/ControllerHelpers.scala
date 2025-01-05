@@ -46,6 +46,8 @@ abstract class ControllerHelpers extends ControllerBase {
     darkness()
     blindsBedroom.setPosition(0)
     allHeatingsTo(16)
+    Thread.sleep(500)
+    heatingBedroom.setTargetTemperature(18)
   }
 
   def allHeatingsTo(temperature: Double): Unit = {
